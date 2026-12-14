@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WinGest Admin</title><link rel="stylesheet" href="admin.css"></head>
+<body>
+<header class="admin-header"><a href="/">WinGest</a><span>Admin Panel</span></header>
+<main class="admin-wrap">
+  <section id="loginView" class="panel login-panel">
+    <h1>Admin login</h1><p class="muted">Private access only.</p>
+    <form id="loginForm"><label>Username<input id="username" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="primary">Log in</button><p id="loginError" class="error"></p></form>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="dash-top"><div><h1>Dashboard</h1><p class="muted">Manage public jobs and automated chat.</p></div><button id="logout" class="secondary">Log out</button></div>
+    <div class="tabs"><button class="tab active" data-tab="jobsTab">Jobs</button><button class="tab" data-tab="settingsTab">Website & Chat</button></div>
+    <section id="jobsTab" class="panel tab-panel">
+      <div class="row"><h2>Jobs</h2><button id="newJob" class="primary">+ Add job</button></div>
+      <div id="jobsAdminList"></div>
+      <form id="jobForm" class="editor hidden">
+        <h3 id="formTitle">Add job</h3><input id="jobId" type="hidden">
+        <label>Job title<input id="jobTitle" required maxlength="120"></label>
+        <label>Salary / payment details<input id="jobSalary" maxlength="160" placeholder="Clearly state pay basis and amount"></label>
+        <label>Location<input id="jobLocation" maxlength="100" placeholder="Remote / city"></label>
+        <label>Tags (comma separated)<input id="jobTags" placeholder="Remote, Part-time"></label>
+        <label>Age / eligibility<input id="jobAge" maxlength="120"></label>
+        <label>Work content<textarea id="jobWork" rows="3"></textarea></label>
+        <label>Full description<textarea id="jobDescription" rows="5"></textarea></label>
+        <label>Apply destination URL<input id="jobApplyUrl" type="url" required placeholder="https://wa.me/91... or https://example.com/apply"></label>
+        <label>Apply button text<input id="jobApplyLabel" maxlength="30" value="Apply"></label>
+        <div class="row"><button class="primary" type="submit">Save job</button><button id="cancelEdit" class="secondary" type="button">Cancel</button></div>
+        <p id="jobError" class="error"></p>
+      </form>
+    </section>
+    <section id="settingsTab" class="panel tab-panel hidden">
+      <h2>Website settings</h2>
+      <form id="settingsForm">
+        <label>Website name<input id="brandName" maxlength="50"></label>
+        <h3>Automated chat messages</h3>
+        <label>Welcome message<textarea id="chatWelcome" rows="2"></textarea></label>
+        <label>Reply to every user message<textarea id="chatReply" rows="3"></textarea></label>
+        <label>Messages shown when chat opens (one per line)<textarea id="chatMessages" rows="5"></textarea></label>
+        <button class="primary">Save settings</button><p id="settingsStatus" class="success"></p>
+      </form>
+    </section>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body></html>

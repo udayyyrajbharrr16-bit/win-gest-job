@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4caf50">
+  <title>Win Gest - Find Work</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Win Gest</a>
+    <p>Find Part Time Job Anywhere</p>
+    <button id="searchToggle" class="icon-btn" aria-label="Search jobs">⌕</button>
+  </header>
+  <main class="container">
+    <div id="searchArea" class="search-area hidden"><input id="searchInput" type="search" placeholder="Search jobs, skills or location"></div>
+    <div class="section-head"><h1>Available jobs</h1><span id="jobCount" class="muted"></span></div>
+    <div id="jobList" class="job-list"><p class="muted">Loading jobs…</p></div>
+  </main>
+
+  <dialog id="jobDialog" class="job-dialog">
+    <button class="dialog-close" id="closeJob" aria-label="Close">×</button>
+    <div id="jobDetail"></div>
+    <a id="detailApply" class="apply-btn wide" href="#" target="_blank" rel="noopener noreferrer">Apply for a job</a>
+  </dialog>
+
+  <button id="chatLauncher" class="chat-launcher" aria-label="Open chat">✉</button>
+  <section id="chatPanel" class="chat-panel hidden" aria-label="Automated chat">
+    <div class="chat-head"><div><strong>GigFast Support</strong><small>Automated assistant</small></div><button id="closeChat" aria-label="Close chat">×</button></div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Type your message…" maxlength="500" autocomplete="off"><button>Send</button></form>
+    <p class="chat-note">Automated replies. Do not share passwords, OTPs or banking PINs.</p>
+  </section>
+  <footer class="site-footer">WinGest · Review job details and verify employers before applying.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
